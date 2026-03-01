@@ -1,0 +1,19 @@
+services:
+  claude-code:
+    build: .
+    image: claude-code
+    container_name: claude-code
+    stdin_open: true
+    tty: true
+    volumes:
+      # Mount your current project into the container
+      - .:/workspace
+      # Persist Claude credentials so you don't re-authenticate every time
+      - claude-credentials:/home/claude/.claude
+    environment:
+      # Optional: pass your API key directly instead of using OAuth login
+      # ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      CLAUDE_CONFIG_DIR: /home/claude/.claude
+
+volumes:
+  claude-credentials:
