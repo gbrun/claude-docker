@@ -1,7 +1,7 @@
 FROM node:20-alpine
 
 # Install git and other useful tools
-RUN apk add --no-cache git curl bash
+RUN apk add --no-cache git curl bash zsh
 
 # Install Claude Code globally
 RUN npm install -g @anthropic-ai/claude-code
