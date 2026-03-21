@@ -18,4 +18,8 @@ WORKDIR /workspace
 # Switch to non-root user
 USER claude
 
+# Install Oh My Zsh using the unattended installation script
+# The "|| true" at the end prevents the build from failing if the script returns a non-zero exit code
+RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended || true
+
 CMD ["claude"]
