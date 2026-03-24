@@ -17,11 +17,13 @@ if ! docker image inspect "$IMAGE_NAME" &>/dev/null; then
   docker build -t "$IMAGE_NAME" "$SCRIPT_DIR"
 fi
 
+# Remaining args after the project path are passed as the container command
+shift 2>/dev/null || true
+
 # Run Claude Code, mounting the current directory as the workspace
 docker run --rm -it \
   --name "claude-code-session-${DIR_HASH}" \
   -v "$PROJECT:/workspace" \
   -v "$CREDENTIALS_VOLUME:/home/claude/.claude" \
   -e CLAUDE_CONFIG_DIR=/home/claude/.claude \
-  --entrypoint=zsh \
-  "$IMAGE_NAME"
+  "$IMAGE_NAME" "$@"

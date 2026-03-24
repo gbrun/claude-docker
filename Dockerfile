@@ -21,5 +21,10 @@ USER claude
 # Install Oh My Zsh using the unattended installation script
 # The "|| true" at the end prevents the build from failing if the script returns a non-zero exit code
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended || true
+RUN curl -fsSL https://bun.sh/install | bash || true
 
-CMD ["claude"]
+# Copy entrypoint script
+COPY --chown=claude:claude entrypoint.sh /usr/local/bin/entrypoint.sh
+
+ENTRYPOINT ["entrypoint.sh"]
+CMD []
